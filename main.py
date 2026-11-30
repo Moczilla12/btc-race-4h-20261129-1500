@@ -377,9 +377,9 @@ class Live:
                 elif dev_bps is not None and dev_bps >= DIP_BPS:
                     sig = "sell"
         if sig == "buy":
-            return [{"side": "buy", "notional_quote_units": LOT}]
+            return [{"side": "buy", "notional_quote_units": str(LOT)}]
         if sig == "sell" and self.qty > 0:
-            return [{"side": "sell", "qty": self.qty}]
+            return [{"side": "sell", "qty": str(self.qty)}]
         return []
 
 
@@ -441,7 +441,7 @@ def main():
                                 "side": "buy",
                                 "client_id": "dev-b%d" % (seq + 1),
                                 "symbol": "CBBTC",
-                                "notional_quote_units": amt,
+                                "notional_quote_units": str(amt),
                                 "max_slippage_bps": MAX_SLIP_BPS})
                     else:
                         q = amt if amt <= qty else qty
@@ -450,7 +450,7 @@ def main():
                                 "side": "sell",
                                 "client_id": "dev-s%d" % (seq + 1),
                                 "symbol": "CBBTC",
-                                "qty": q,
+                                "qty": str(q),
                                 "max_slippage_bps": MAX_SLIP_BPS})
             else:
                 raw = live.on_batch(msg, {
